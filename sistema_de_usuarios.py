@@ -1,11 +1,15 @@
+import json 
+
 print('---- seja bem vindo ao User Sistem ----')
 usuarios = []
 
 while True:
+
+
     print('1- se quiser se cadastrar no sistema. ')
     print('2- se quiser uma lista de usuarios cadastrados. ')
     print('3- se quiser sair do User Sistem')
-    oqdsj = input('oque deseja: ')
+    oqdsj = input('qual opção deseja: ')
 
     if oqdsj == '1':
         nome = str(input('digite seu nome: '))
@@ -14,10 +18,13 @@ while True:
         usuario = {'nome': nome, 'email': email }
         usuarios.append(usuario)
         print(f'usuario: {nome} | do email: {email} | cadastrado com sucesso!!!')
-        mais_1m = input('deseja cadastrar mais um usuario ? responda [sim] ou [não]').lower().split
-        if mais_1m == "sim":
+        with open('usuario.json', 'w' ) as arquivo:
+            json.dump(usuarios,arquivo, indent=4)
+         
+        mais_1m = input('deseja cadastrar mais um usuario ? responda [sim] ou [não]: ').lower().strip()
+    if mais_1m == "sim":
             continue
-        elif mais_1m == "não":
+    elif mais_1m == "não":
             print('muito obrigado, até mais...')
             break
 
@@ -33,6 +40,3 @@ while True:
     else:
         print('por favor digite apenas numeros. ')
         continue
-
-    
-    
